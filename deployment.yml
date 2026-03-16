@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-devops-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: node-devops
+  template:
+    metadata:
+      labels:
+        app: node-devops
+    spec:
+      containers:
+      - name: node-devops
+        image: dockerhubusername/node-devops-app:latest
+        ports:
+        - containerPort: 3000
